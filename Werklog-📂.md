@@ -12,6 +12,8 @@ https://jsonpathfinder.com/
 
 De API sorteert items automatisch op nieuwst toegevoegd of aangepast, maar ik wil het op alfabetische volgorde. Ik kon niet vinden hoe ik dit in de URL moest doen, dus chatgpt gebruikt om een functie te schrijven die dit doet. 
 
+De aggregateProductsByTitle-functie groepeert producten op basis van hun titel en sorteert ze alfabetisch. Het mapt producten op hun titel en groepeert maten onder elk product.
+
 ```js
 function aggregateProductsByTitle(items, assets) {
   const productsMap = {};
@@ -41,5 +43,14 @@ function aggregateProductsByTitle(items, assets) {
   });
 ```
 
-* Afbeeldings-URL Resolutie: De resolveImageUrl-functie bepaalt de URL van een afbeelding op basis van het ID van het asset.
-* Product Aggregatie: De aggregateProductsByTitle-functie groepeert producten op basis van hun titel en sorteert ze alfabetisch. Het mapt producten op hun titel en groepeert maten onder elk product.
+Ook kreeg ik het niet lekker voor elkaar om de images in te laden, dus ook na lang de docs lezen en zoeken toch weer de hulp van chatgpt ingeschakeld.
+
+ De resolveImageUrl-functie bepaalt de URL van een afbeelding op basis van het ID van het asset.
+
+```js
+function resolveImageUrl(assetId, assets) {
+  const asset = assets.find(asset => asset.sys.id === assetId);
+  return asset ? `https:${asset.fields.file.url}` : null;
+}
+```
+
