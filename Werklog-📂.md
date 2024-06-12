@@ -155,3 +155,20 @@ if (products.length > 0) {
                             </div>
         </section>
 ```
+
+## V5 - starting point
+
+Oke. even terug. opnieuw beginnen. want het lukt niet meer helemaal.
+
+Ik ga verder werken vanaf [deze commit](https://github.com/lisagjh/touchtribe-proof-of-concept/tree/37cad6fb377f66358121623db11e58775d6dd130).
+Dit is voor nu even het begin punt weer.
+
+### TO DO:
+
+- [ ] images op een betere manier ophalen in server.js
+- [ ] maar een image per configurableProduct inladen
+- [ ] nieuwste item in de api in de header laten zien 
+- [ ] clean code !!
+
+
+
