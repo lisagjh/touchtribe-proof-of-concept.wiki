@@ -6,7 +6,7 @@ biep boep werklog ✨
 
 vandaag de ontwikkel omgeving ingericht. Na de workshop zijn Kaan, Jason en ik samen gaan zitten om uit te vinden hoe de contentful api werkt
 
-https://jsonpathfinder.com/
+handig tooltje: https://jsonpathfinder.com/
 
 ## 06.06
 
