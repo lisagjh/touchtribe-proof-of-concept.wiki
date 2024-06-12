@@ -128,3 +128,30 @@ if (products.length > 0) {
         </div>
 ```
 
+## header card 
+
+```ejs
+<section class="header-product">
+            <% let newestProduct=null; if (products.length> 0) { newestProduct =
+                products[0]; for (let i = 1; i < products.length; i++) { if (new Date(products[i].sys.updatedAt)> new
+                    Date(newestProduct.sys.updatedAt)) {
+                    newestProduct = products[i]; } } } %> <% if (newestProduct) { %>
+                        <div class="product-card">
+                            <h2>
+                                <%= newestProduct.fields.title %>
+                            </h2>
+                            <% if (newestProduct.fields.products && newestProduct.fields.products.length> 0) { %> <%
+                                    const firstProduct=newestProduct.fields.products[0]; %>
+                                    <% if (firstProduct.fields.primaryImage) { %>
+                                        <img src="<%= firstProduct.fields.primaryImage.fields.file.url %>"
+                                            alt="<%= newestProduct.fields.title %>" width="280" height="187" />
+                                        <% } %>
+                                            <% } %>
+                                                <p>
+                                                    <%= newestProduct.fields.description %>
+                                                </p>
+                        </div>
+                        <% } %>
+                            </div>
+        </section>
+```
