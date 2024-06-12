@@ -55,33 +55,44 @@ function resolveImageUrl(assetId, assets) {
 ```
 
 
-## 07.06
+## 12.06
 
-### resolveLinks Functie
+veel dingen gedaan laatste dagen, besloten dat ik de meeste code niet goed begreep dus heb ik dat weg gegooid :) 
 
-* entryMap: Dit is een map (object) waarin elke sleutel de ID van een entry is, en de waarde de entry zelf. Dit zorgt voor snelle opzoekingen van entries op hun ID.
-* assetMap: Vergelijkbaar met entryMap, slaat deze map assets (zoals afbeeldingen) op per ID voor snelle opzoekingen.
-* items.forEach(item => {...}): Dit doorloopt elk configureerbaar product. Voor elk product:
-* item.fields.products.map(productLink => {...}): Dit doorloopt de productlinks (verwijzingen naar productentries).
-* const product = entryMap[productLink.sys.id]: Dit haalt de werkelijke productentry uit entryMap op met behulp van de ID uit de productlink.
-* if (product && product.fields.primaryImage): Als het product bestaat en een primaire afbeelding heeft:
-* const imageId = product.fields.primaryImage.sys.id: Dit haalt de ID van de primaire afbeelding op.
-* product.fields.primaryImage = assetMap[imageId]: Dit vervangt de afbeeldingslink door de daadwerkelijke asset (afbeelding) uit assetMap.
-* De opgeloste productentry wordt dan teruggegeven en toegewezen aan item.fields.products.
-* Ten slotte retourneert de functie de gewijzigde array items, waarin alle product- en afbeeldingslinks zijn omgezet naar daadwerkelijke entries en assets.
+Ik had vooral moeite met de images uit de API krijgen. Uiteindelijk de juiste bron gevonden via teamgenootje.
+
+Dit is mijn huidige server.js code:
 
 
-### newestProduct Variabele
+```js
+const apiUrl =
+  "https://cdn.contentful.com/spaces/x2maf5pkzgmb/environments/master/entries?access_token=VcJDwIe2eizDEjIwdVdDsF7tcQZ-0_uIrcP4BiDULsg&content_type=configurableProduct";
 
-* resolveLinks(apiData.items, apiData.includes): Dit lost de links op in de opgehaalde data om volledige product- en afbeeldingsentries te krijgen.
-* let newestProduct = null: Dit initialiseert een variabele om het nieuwste product bij te houden.
-* if (products.length > 0): Controleert of er producten zijn.
-* newestProduct = products[0]: Neemt aan dat het eerste product aanvankelijk het nieuwste is.
-* for (let i = 1; i < products.length; i++): Doorloopt de producten vanaf de tweede.
-* const currentTimestamp = new Date(products[i].sys.updatedAt): Haalt de bijgewerkte timestamp van het huidige product op.
-* const newestTimestamp = new Date(newestProduct.sys.updatedAt): Haalt de bijgewerkte timestamp van het momenteel als nieuwste beschouwde product op.
-* if (currentTimestamp > newestTimestamp): Als het huidige product nieuwer is:
-* newestProduct = products[i]: Werkt newestProduct bij naar het huidige product.
-* response.render("index", {...}): Rendert de index-template en geeft de lijst van producten en het nieuwste product door.
+const productsData = await fetchJson(apiUrl);
 
-Deze route haalt productgegevens op en verwerkt deze, lost links op om volledige product- en afbeeldingsdetails te krijgen, bepaalt het nieuwste product op basis van de updatedAt timestamp, en rendert deze gegevens met behulp van de index-template.
+const imageData = productsData.items.map((item) => {
+  const products = item.fields.products.map((productLink) => {
+    const product = productsData.includes.Entry.find(
+      (entry) => entry.sys.id === productLink.sys.id
+    );
+    const imageId = product.fields.primaryImage.sys.id;
+    const imageUrl = productsData.includes.Asset.find(
+      (asset) => asset.sys.id === imageId
+    ).fields.file.url;
+
+    return {
+      title: product.fields.title,
+      imageUrl: `https:${imageUrl}`,
+    };
+  });
+
+  return { products };
+});
+
+app.get("/", function (request, response) {
+  response.render("index", {
+    products: productsData,
+    items: imageData,
+  });
+});
+```
