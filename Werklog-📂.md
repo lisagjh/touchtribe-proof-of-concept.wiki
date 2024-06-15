@@ -171,4 +171,8 @@ Dit is voor nu even het begin punt weer.
 - [ ] clean code !!
 
 
+## 15.06
+
+Gisteravond heb ik meer dan 2 uur lang met oud student Boudewijn in een discord call gezeten om het te kraken. Die versie die wij _[lees: hij]_ hebben gemaakt is [hier](https://github.com/boudewijnbout/helping-lisa) te vinden. Zelf snap ik niet super veel van deze code, 
+
 
