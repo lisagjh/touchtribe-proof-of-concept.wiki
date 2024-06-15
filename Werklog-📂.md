@@ -173,6 +173,10 @@ Dit is voor nu even het begin punt weer.
 
 ## 15.06
 
-Gisteravond heb ik meer dan 2 uur lang met oud student Boudewijn in een discord call gezeten om het te kraken. Die versie die wij _[lees: hij]_ hebben gemaakt is [hier](https://github.com/boudewijnbout/helping-lisa) te vinden. Zelf snap ik niet super veel van deze code, 
+Gisteravond heb ik meer dan 2 uur lang met oud student Boudewijn in een discord call gezeten om het te kraken. Die versie die wij _[lees: hij]_ hebben gemaakt is [hier](https://github.com/boudewijnbout/helping-lisa) te vinden.
+
+Het probleem waar we nu nog tegen aan liepen was zorgen dat de images met de juiste producten worden geladen. Dat gebeurt nu apart. 
+
+Ik weet zelf niet zo goed hoe ik verder moet daar mee, dus ik ga denk verder met de versie waar ik al mee bezig was. Daar was ik ook vrij ver mee, maar liep ik tegen hetzelfde probleem aan eigenlijk.
 
 
