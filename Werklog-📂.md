@@ -180,3 +180,19 @@ Het probleem waar we nu nog tegen aan liepen was zorgen dat de images met de jui
 Ik weet zelf niet zo goed hoe ik verder moet daar mee, dus ik ga denk verder met de versie waar ik al mee bezig was. Daar was ik ook vrij ver mee, maar liep ik tegen hetzelfde probleem aan eigenlijk.
 
 
+# Week 3
+
+## shoutout naar krijn
+
+op de maandag morgen krijn lekker hoofdpijn bezorgd maaar het werkt nu wel!
+
+kijk hier de magische [commit](https://github.com/lisagjh/touchtribe-proof-of-concept/tree/605d0417256ccffdaa5b4c77b1b19d154ecde2f5) die het allemaal heeft gefixt :)
+
+## styling speedrun
+
+Teveel tijd kwijt geraakt aan het fixen van de api enzo, dus nu even wat sneller door de styling heen. 
+
+### form
+
+[dit](https://codepen.io/jacobberglund/pen/mdPEza?editors=0100) is hoe ik de form wil stylen, dus heb dit dan ook als bron gebruikt.
+
