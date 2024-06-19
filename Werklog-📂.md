@@ -196,3 +196,34 @@ Teveel tijd kwijt geraakt aan het fixen van de api enzo, dus nu even wat sneller
 
 [dit](https://codepen.io/jacobberglund/pen/mdPEza?editors=0100) is hoe ik de form wil stylen, dus heb dit dan ook als bron gebruikt.
 
+### scroll driven animations
+
+```css
+@keyframes animate-in {
+    0% {
+      opacity: 0;
+      transform: translateY(50%);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes animate-out {
+    0% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+  }
+
+  .product-card {
+    animation: animate-in linear forwards, animate-out linear forwards;
+    animation-timeline: view();
+    animation-range: entry, exit;
+  }
+```
